@@ -1,0 +1,3 @@
+package com.example.eventbooking.service;
+import com.example.eventbooking.entity.AppUser; import com.example.eventbooking.repository.UserRepository; import org.springframework.security.core.Authentication; import org.springframework.security.core.context.SecurityContextHolder; import org.springframework.stereotype.Component;
+@Component public class CurrentUser { private final UserRepository users; public CurrentUser(UserRepository u){users=u;} public AppUser get(){Authentication a=SecurityContextHolder.getContext().getAuthentication();return users.findByEmail(a.getName()).orElseThrow(()->new RuntimeException("User not found"));} }
